@@ -5,6 +5,10 @@ import { AppError } from '../utils/errorHandler';
 
 type ValidationSource = 'body' | 'query' | 'params';
 
+interface ValidationRequest extends Request {
+  validatedQuery: string;
+}
+
 // The outer function takes your configuration
 export const validate = ({
   schema,
@@ -25,7 +29,7 @@ export const validate = ({
 
     // Replace with validated & coerced values (e.g. string "15" -> number 15)
     if (source === 'query') {
-      (req as any).validatedQuery = value;
+      (req as ValidationRequest).validatedQuery = value;
     } else {
       req[source] = value;
     }
