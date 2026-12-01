@@ -4,9 +4,8 @@ import 'express-session';
 
 declare global {
   namespace Express {
-    // Passport uses Express.User for req.user — override it here
-    // interface User extends OAuthUser {}
-    interface User {}
+    // Passport already declares `interface User {}` in @types/passport;
+    // extend it here if you want to enforce shared fields on req.user.
     interface Request {
       apiKeys?: {
         key: string;

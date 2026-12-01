@@ -3,7 +3,7 @@ import express from 'express';
 
 const router = express.Router();
 
-router.use((req, res, next) => {
+router.use((_req: Request, _res: Response, next) => {
   console.log('Basics router middleware');
 
   next();
@@ -18,17 +18,14 @@ router.get('/users/:userId/books/:bookId', (req: Request, res: Response) =>
 );
 
 // Query params: parameters within the query part of the route (after the question mark)
-router.get(
-  '/search',
-  (req: Request<{}, {}, {}, { q: string; category: string }>, res: Response) => {
-    const { q, category } = req.query;
+router.get('/search', (req: Request, res: Response) => {
+  const { q, category } = req.query;
 
-    res.status(200).json({
-      status: 'success',
-      searchQuery: q,
-      category,
-    });
-  }
-);
+  res.status(200).json({
+    status: 'success',
+    searchQuery: q,
+    category,
+  });
+});
 
 export const basicsRouter = router;
