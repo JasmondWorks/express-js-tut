@@ -9,7 +9,7 @@ export const apiKeys = [
   { key: 'api-key-2', owner: 'client2', permissions: ['read', 'write'] },
 ];
 
-export const authenticate = (req: Request, res: Response, next: NextFunction) => {
+export const authenticate = (req: Request, _res: Response, next: NextFunction) => {
   const token = extractToken(req);
 
   if (token === 'secret-token') {
@@ -20,7 +20,7 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
   }
 };
 
-export const authenticateJWT = (req: Request, res: Response, next: NextFunction) => {
+export const authenticateJWT = (req: Request, _res: Response, next: NextFunction) => {
   const token = extractToken(req);
 
   try {
@@ -32,7 +32,9 @@ export const authenticateJWT = (req: Request, res: Response, next: NextFunction)
 
     next();
   } catch (error) {
-    return next(new AppError('Invalid or expired token', 403));
+    next(
+      new AppError((error instanceof Error && error.message) || 'Invalid or expired token', 403)
+    );
   }
 };
 

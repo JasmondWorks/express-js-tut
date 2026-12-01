@@ -1,11 +1,10 @@
-import { NextFunction, Request, Response, Router } from 'express';
+import { Router } from 'express';
 import { sendSuccessResponse } from '../../utils/response';
 import { AuthService, JWT_SECRET } from './auth.service';
 import { AuthRepository } from './auth.repository';
 import { AuthPayload } from '../../types/user';
 import jwt from 'jsonwebtoken';
 import passport from 'passport';
-import { AppError } from '../../utils/errorHandler';
 
 const router = Router();
 
@@ -63,7 +62,7 @@ router.get(
   passport.authenticate('google', { failureRedirect: '/login' }),
   (_req, res) => {
     // Successful authentication
-  res.redirect('/api/profile');
+    res.redirect('/api/profile');
   }
 );
 

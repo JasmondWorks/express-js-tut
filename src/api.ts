@@ -1,10 +1,5 @@
 import express from 'express';
-import {
-  apiKeys,
-  authenticateApiKey,
-  authenticateJWT,
-  isAuthenticated,
-} from './middlewares/authenticate';
+import { apiKeys, authenticateApiKey, isAuthenticated } from './middlewares/authenticate';
 import { sendSuccessResponse } from './utils/response';
 import { OAuthUser, User } from './types/user';
 import { createUserSchema, getUserSchema } from './validations/user';
@@ -15,8 +10,8 @@ const router = express.Router();
 // router.use(authenticateJWT);
 
 async function fetchData(): Promise<User> {
-  return new Promise((resolve, reject) => {
-    // reject(new AppError('Data failed to fetch'));
+  return new Promise((resolve, _reject) => {
+    // _reject(new AppError('Data failed to fetch'));
 
     resolve({ id: '1', username: 'jasmond' });
   });

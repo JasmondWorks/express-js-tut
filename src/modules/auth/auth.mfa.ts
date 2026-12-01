@@ -1,7 +1,6 @@
-import express, { Request, Response, Router } from 'express';
+import { Request, Response, Router } from 'express';
 import speakeasy from 'speakeasy';
 import QRCode from 'qrcode';
-import jwt from 'jsonwebtoken';
 import { AppError } from '../../utils/errorHandler';
 
 const router = Router();
@@ -17,7 +16,7 @@ interface User {
 
 const users: User[] = [];
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-jwt-secret-key';
+// const JWT_SECRET = process.env.JWT_SECRET || 'your-jwt-secret-key';
 
 // Step 1: Register a user and set up MFA
 router.post('/register', async (req: Request, res: Response) => {
@@ -57,7 +56,7 @@ router.post('/register', async (req: Request, res: Response) => {
       mfaSecret: secret.base32,
       qrCode,
     });
-  } catch (error) {
+  } catch (_error) {
     return res.status(500).json({
       message: 'Error generating QR code',
     });

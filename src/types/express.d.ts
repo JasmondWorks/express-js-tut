@@ -1,7 +1,6 @@
 // src/types/express.d.ts
 
 import 'express-session';
-import { OAuthUser, User } from './user';
 
 declare global {
   namespace Express {

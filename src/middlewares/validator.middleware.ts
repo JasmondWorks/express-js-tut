@@ -1,6 +1,7 @@
 // src/middlewares/validator.middleware.ts
 import { Request, Response, NextFunction } from 'express';
 import Joi from 'joi';
+import { AppError } from '../utils/errorHandler';
 
 type ValidationSource = 'body' | 'query' | 'params';
 
@@ -19,9 +20,7 @@ export const validate = ({
     });
 
     if (validationError) {
-      const err: any = new Error(validationError.details.map(d => d.message).join(', '));
-      err.statusCode = 400; // Bad Request
-      return next(err);
+      throw new AppError(validationError.details.map(d => d.message).join(', '), 400);
     }
 
     // Replace with validated & coerced values (e.g. string "15" -> number 15)
